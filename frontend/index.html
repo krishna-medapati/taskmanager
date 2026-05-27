@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- AUTH PAGE -->
+  <div id="auth-page">
+    <div class="auth-box">
+      <h1>Task Manager</h1>
+      <p class="auth-sub">Manage your tasks efficiently</p>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="showTab('login')">Login</button>
+        <button class="tab-btn" onclick="showTab('register')">Register</button>
+      </div>
+
+      <div id="login-form">
+        <input type="email" id="login-email" placeholder="Email" />
+        <input type="password" id="login-password" placeholder="Password" />
+        <button class="btn-primary" onclick="login()">Login</button>
+      </div>
+
+      <div id="register-form" style="display:none">
+        <input type="text" id="reg-name" placeholder="Full Name" />
+        <input type="email" id="reg-email" placeholder="Email" />
+        <input type="password" id="reg-password" placeholder="Password" />
+        <button class="btn-primary" onclick="register()">Register</button>
+      </div>
+
+      <p id="auth-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none">
+    <nav>
+      <div class="nav-left">
+        <h2>Task Manager</h2>
+      </div>
+      <div class="nav-right">
+        <span id="user-name"></span>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="dashboard-content">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-todo">0</div>
+          <div class="stat-label">To Do</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-inprogress">0</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-done">0</div>
+          <div class="stat-label">Done</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+      </div>
+
+      <!-- Add Task -->
+      <div class="add-task-box">
+        <h3>Add New Task</h3>
+        <div class="add-task-form">
+          <input type="text" id="task-title" placeholder="Task title" />
+          <input type="text" id="task-desc" placeholder="Description" />
+          <select id="task-priority">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <input type="date" id="task-due" />
+          <button class="btn-primary" onclick="addTask()">Add Task</button>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+        <button class="filter-btn" onclick="filterTasks('todo', this)">To Do</button>
+        <button class="filter-btn" onclick="filterTasks('inprogress', this)">In Progress</button>
+        <button class="filter-btn" onclick="filterTasks('done', this)">Done</button>
+      </div>
+
+      <!-- Task List -->
+      <div id="task-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
